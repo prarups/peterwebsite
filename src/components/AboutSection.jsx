@@ -8,7 +8,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="bg-white py-20 sm:py-24 border-b border-slate-200/80 scroll-mt-16 overflow-hidden"
+      className="cv-auto bg-white py-20 sm:py-24 border-b border-slate-200/80 scroll-mt-16 overflow-hidden"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -19,7 +19,10 @@ export default function AboutSection() {
                 <img
                   src={ceo.image}
                   alt={ceo.imageAlt}
+                  width="800"
+                  height="730"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>

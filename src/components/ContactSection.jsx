@@ -37,8 +37,30 @@ export default function ContactSection({
   const [error, setError] = useState('');
   const [submittedWaUrl, setSubmittedWaUrl] = useState('');
   const [isHighlighted, setIsHighlighted] = useState(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
 
   const nameInputRef = useRef(null);
+  const mapContainerRef = useRef(null);
+
+  useEffect(() => {
+    const el = mapContainerRef.current;
+    if (!el || shouldLoadMap) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   useEffect(() => {
     if (!highlightTrigger) return;
@@ -95,7 +117,7 @@ export default function ContactSection({
   return (
     <section
       id="contact"
-      className="relative bg-white py-20 sm:py-24 scroll-mt-16 overflow-hidden"
+      className="cv-auto relative bg-white py-20 sm:py-24 scroll-mt-16 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -169,7 +191,10 @@ export default function ContactSection({
                 <img
                   src={ACADEMY_CONFIG.images.heroLab}
                   alt="Bright Mobile Academy practical mobile repair training lab in Manali, Chennai"
+                  width="1344"
+                  height="756"
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
                 <div
@@ -223,16 +248,25 @@ export default function ContactSection({
                 </div>
               </div>
 
-              {/* Clean Embeddable Map Block */}
-              <div className="relative h-56 w-full border-t border-slate-200 bg-slate-100">
-                <iframe
-                  title="Bright Mobile Academy — Manali, Chennai Location Map"
-                  src={ACADEMY_CONFIG.location.mapEmbedUrl}
-                  className="h-full w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
+              {/* Clean Embeddable Map Block (Deferred Until Scrolled Near Viewport) */}
+              <div
+                ref={mapContainerRef}
+                className="relative h-56 w-full border-t border-slate-200 bg-slate-100"
+              >
+                {shouldLoadMap ? (
+                  <iframe
+                    title="Bright Mobile Academy — Manali, Chennai Location Map"
+                    src={ACADEMY_CONFIG.location.mapEmbedUrl}
+                    className="h-full w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-xs font-medium text-slate-500">
+                    Loading Manali, Chennai map…
+                  </div>
+                )}
               </div>
             </div>
 
@@ -328,7 +362,7 @@ export default function ContactSection({
                       setPhone(e.target.value);
                       if (error) setError('');
                     }}
-                    placeholder="e.g., 98765 43210"
+                    placeholder="Enter your 10-digit mobile number"
                     className="mt-1.5 block w-full rounded-2xl border border-slate-300 bg-white px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10"
                   />
                 </div>

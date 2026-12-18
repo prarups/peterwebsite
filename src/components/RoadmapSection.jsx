@@ -21,7 +21,7 @@ export default function RoadmapSection() {
   return (
     <section
       id="roadmap"
-      className="relative overflow-hidden bg-[#060D1F] bg-navy-grid py-20 sm:py-24 scroll-mt-16"
+      className="cv-auto relative overflow-hidden bg-[#060D1F] bg-navy-grid py-20 sm:py-24 scroll-mt-16"
     >
       {/* Subtle Animated Ambient Accent */}
       <div
@@ -62,7 +62,10 @@ export default function RoadmapSection() {
                     <img
                       src={item.image}
                       alt={item.imageAlt}
+                      width="900"
+                      height="563"
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
                     <div

@@ -26,7 +26,7 @@ export default function CurriculumSection({ selectedTrack, onSelectModule }) {
   return (
     <section
       id="modules"
-      className="relative bg-slate-50 py-20 sm:py-24 scroll-mt-16 overflow-hidden"
+      className="cv-auto relative bg-slate-50 py-20 sm:py-24 scroll-mt-16 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -73,7 +73,10 @@ export default function CurriculumSection({ selectedTrack, onSelectModule }) {
                     <img
                       src={mod.image}
                       alt={mod.imageAlt}
+                      width="900"
+                      height="563"
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                     />
                     <div

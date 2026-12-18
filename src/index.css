@@ -187,6 +187,12 @@
   animation: ambientPulse 7s ease-in-out infinite;
 }
 
+/* Skip off-screen layout/paint work on initial render for faster FCP/LCP */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-kenburns,

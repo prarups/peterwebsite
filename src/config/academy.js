@@ -14,9 +14,9 @@ export const ACADEMY_CONFIG = {
     'Estimated daily earning potential after completing practical training and setting up your mobile service & trading counter. Actual income varies by location, service volume, and effort.',
 
   // Contact & WhatsApp (use digits only with country code for whatsappNumber)
-  whatsappNumber: '919876543210',
-  displayPhone: '+91 98765 43210',
-  telHref: 'tel:+919876543210',
+  whatsappNumber: '919585817729',
+  displayPhone: '+91 95858 17729',
+  telHref: 'tel:+919585817729',
 
   // Operating Hours
   timings: {
@@ -275,5 +275,32 @@ export const BUSINESS_ROADMAP = [
     icon: 'TrendingUp',
     image: './images/roadmap-academy.jpg',
     imageAlt: 'Dedicated electronics repair lab workbench for ongoing technical mastery',
+  },
+];
+
+export const FAQ_ITEMS = [
+  {
+    question:
+      'What is taught in the 15 Days Practical Mobile Business Training at Bright Mobile Academy?',
+    answer:
+      'The 15-day course covers 6 practical modules: Mobile Basic & Diagnostics, Display & Touch Replacement, Hardware & Software Troubleshooting, How to Run a Mobile Shop, Mobile Scrap & E-Waste Buying & Selling, and Wholesale Parts & Accessories Sourcing.',
+  },
+  {
+    question:
+      'Where is Bright Mobile Academy located and what are the timings?',
+    answer:
+      'Bright Mobile Academy is located at Main Road, Near Manali Market, Manali, Chennai, Tamil Nadu 600068. We are open all 7 days (Monday to Sunday) from 10:00 AM to 9:00 PM with flexible morning, afternoon, and evening practical slots.',
+  },
+  {
+    question:
+      'Can complete beginners join Bright Mobile Academy and start their own mobile shop?',
+    answer:
+      'Yes. Founder and Lead Trainer Peter personally trains every student hands-on from Day 1 with live smartphones and real fault boards, and provides complete shop setup guidance plus lifetime technical mentor support.',
+  },
+  {
+    question:
+      'How can I book a seat or check course fees at Bright Mobile Academy?',
+    answer:
+      'You can call or WhatsApp Bright Mobile Academy directly at +91 95858 17729 or walk into our Manali, Chennai practical lab for a free syllabus briefing and batch booking.',
   },
 ];

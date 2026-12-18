@@ -8,6 +8,9 @@ export default function BrandMark({ compact = false }) {
         <img
           src={ACADEMY_CONFIG.images.logo}
           alt="Bright Mobile Academy (BMA) Official Logo"
+          width="48"
+          height="48"
+          decoding="async"
           className="h-full w-full rounded-full object-cover"
         />
       </div>

@@ -12,7 +12,7 @@ const ICON_MAP = {
 
 export default function ValuePillars() {
   return (
-    <section className="relative bg-slate-50 py-16 sm:py-20 border-b border-slate-200/80 overflow-hidden">
+    <section className="cv-auto relative bg-slate-50 py-16 sm:py-20 border-b border-slate-200/80 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <Reveal direction="up">

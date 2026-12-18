@@ -5,6 +5,7 @@ import AboutSection from './components/AboutSection';
 import ValuePillars from './components/ValuePillars';
 import CurriculumSection from './components/CurriculumSection';
 import RoadmapSection from './components/RoadmapSection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -36,6 +37,7 @@ export default function App() {
           onSelectModule={handleSelectModule}
         />
         <RoadmapSection />
+        <FaqSection />
         <ContactSection
           selectedTrack={selectedTrack}
           onTrackChange={setSelectedTrack}

@@ -15,7 +15,11 @@ export default function HeroSection() {
       {/* Clear, Vivid Full-Bleed Background Image with Slow Cinematic Ken Burns Drift */}
       <img
         src={ACADEMY_CONFIG.images.heroLab}
-        alt="Hands-on smartphone repair training lab at Bright Mobile Academy"
+        alt="Hands-on smartphone repair training lab at Bright Mobile Academy, Manali, Chennai"
+        width="1344"
+        height="756"
+        fetchPriority="high"
+        decoding="async"
         className="animate-hero-kenburns absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />
 
@@ -27,7 +31,12 @@ export default function HeroSection() {
 
       {/* Minimal, Uncluttered Center Copy with Staggered Entrance */}
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <p className="animate-hero-1 mb-4 inline-flex items-center gap-2 rounded-full bg-[#060D1F]/65 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-amber-300 ring-1 ring-amber-400/35 backdrop-blur-md">
+          Bright Mobile Academy • {ACADEMY_CONFIG.location.area}
+        </p>
+
         <h1 className="animate-hero-1 font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          <span className="sr-only">Bright Mobile Academy — </span>
           15 Days Practical{' '}
           <span className="animate-gold-shimmer bg-clip-text text-transparent">
             Mobile Business
