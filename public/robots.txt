@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prarups.github.io/peterwebsite/sitemap.xml
+Sitemap: https://brightmobileacademy.in/sitemap.xml
